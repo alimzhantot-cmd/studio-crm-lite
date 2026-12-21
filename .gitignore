@@ -1,0 +1,17 @@
+# Зависимости и сборка
+node_modules/
+frontend/dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Данные — не в git
+*.db
+*.db-*
+*.db.bak*
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

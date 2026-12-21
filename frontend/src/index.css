@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Onest';
+  src: url('/fonts/Onest-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ===== Тема оформления =====
+   Цвета — каналы RGB, чтобы работали модификаторы прозрачности (bg-panel/95, border-accent/30).
+   :root — тёмная (по умолчанию), html[data-theme="light"] — светлая «тёплая бумага».
+   Тему ставит скрипт в index.html до первой отрисовки; выбор — Настройки → Мой профиль.
+   Новые компоненты используют только токены (bg-panel, text-ink, border-line, text-muted, bg-accent…), без #hex. */
+:root {
+  color-scheme: dark;
+  --page: 15 17 21; /* #0F1115 фон страницы: графит / тёплая бумага */
+  --panel: 24 27 31; /* #181B1F меню, панели, окна */
+  --card: 34 38 45; /* #22262D карточки и поля внутри панелей */
+  --raised: 42 47 55; /* #2A2F37 наведение, выделенная строка */
+  --sunken: 18 20 23; /* #121417 утопленные поля */
+  --line: 39 43 50; /* #272B32 линии и рамки */
+  --line-strong: 58 63 71; /* #3A3F47 рамки поярче */
+  --ink: 236 231 225; /* #ECE7E1 основной текст */
+  --bright: 255 255 255; /* #FFFFFF самый яркий текст (бывший text-white) */
+  --soft: 185 189 196; /* #B9BDC4 второстепенный текст */
+  --muted: 138 142 148; /* #8A8E94 подписи (AA на белом и на бумаге) */
+  --faint: 92 97 105; /* #5C6169 подсказки, неактивное */
+  --accent: 229 50 45; /* #E5322D красный REC — кнопки, рамки (текст на нём белый) */
+  --accent-hover: 212 39 34; /* #D42722 */
+  --accent-fg: 229 50 45; /* #E5322D красный текст (в светлой чуть глубже ради контраста) */
+  --accent-soft: 255 161 157; /* #FFA19D мягкий красный текст */
+  --accent-pale: 255 200 197; /* #FFC8C5 */
+  --owed: 240 182 74; /* #F0B64A «нам должны» */
+  --gold: 240 182 74; /* #F0B64A сплошная янтарная плашка, текст на ней графитовый */
+  --debt: 255 154 164; /* #FF9AA4 «мы должны» */
+  --info: 61 116 255; /* #3D74FF */
+  --info-hover: 47 99 230; /* #2F63E6 */
+  --info-fg: 127 162 255; /* #7FA2FF */
+  --good: 127 216 166; /* #7FD8A6 успех */
+  --whatsapp: 37 211 102; /* #25D366 */
+  --whatsapp-hover: 30 190 90; /* #1EBE5A */
+  --slate-50: 246 240 234; /* #F6F0EA */
+  --slate-100: 236 231 225; /* #ECE7E1 */
+  --slate-200: 221 214 204; /* #DDD6CC */
+  --slate-300: 181 186 194; /* #B5BAC2 */
+  --slate-400: 138 142 148; /* #8A8E94 */
+  --slate-500: 106 111 120; /* #6A6F78 */
+  --slate-600: 69 74 83; /* #454A53 */
+  --slate-700: 45 50 58; /* #2D323A */
+  --slate-800: 34 38 45; /* #22262D */
+  --slate-900: 24 27 31; /* #181B1F */
+  --slate-950: 15 17 21; /* #0F1115 */
+  --scrollbar-track: #0F1115;
+  --scrollbar-thumb: #2D323A;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --page: 242 237 230; /* #F2EDE6 */
+  --panel: 255 255 255; /* #FFFFFF */
+  --card: 246 242 236; /* #F6F2EC */
+  --raised: 236 230 221; /* #ECE6DD */
+  --sunken: 250 248 245; /* #FAF8F5 */
+  --line: 229 222 212; /* #E5DED4 */
+  --line-strong: 211 203 191; /* #D3CBBF */
+  --ink: 24 27 31; /* #181B1F */
+  --bright: 24 27 31; /* #181B1F */
+  --soft: 61 66 74; /* #3D424A */
+  --muted: 94 99 107; /* #5E636B */
+  --faint: 140 145 152; /* #8C9198 */
+  --accent: 229 50 45; /* #E5322D */
+  --accent-hover: 201 36 31; /* #C9241F */
+  --accent-fg: 196 37 32; /* #C42520 */
+  --accent-soft: 179 38 31; /* #B3261F */
+  --accent-pale: 150 32 25; /* #962019 */
+  --owed: 156 100 0; /* #9C6400 */
+  --gold: 240 182 74; /* #F0B64A */
+  --debt: 192 40 63; /* #C0283F */
+  --info: 47 99 230; /* #2F63E6 */
+  --info-hover: 40 82 196; /* #2852C4 */
+  --info-fg: 42 86 201; /* #2A56C9 */
+  --good: 29 122 72; /* #1D7A48 */
+  --whatsapp: 37 211 102; /* #25D366 */
+  --whatsapp-hover: 30 190 90; /* #1EBE5A */
+  --slate-50: 24 27 31; /* #181B1F */
+  --slate-100: 34 38 45; /* #22262D */
+  --slate-200: 45 50 58; /* #2D323A */
+  --slate-300: 61 66 74; /* #3D424A */
+  --slate-400: 94 99 107; /* #5E636B */
+  --slate-500: 111 116 124; /* #6F747C */
+  --slate-600: 162 156 146; /* #A29C92 */
+  --slate-700: 221 213 202; /* #DDD5CA */
+  --slate-800: 233 227 218; /* #E9E3DA */
+  --slate-900: 255 255 255; /* #FFFFFF */
+  --slate-950: 246 242 236; /* #F6F2EC */
+  --scrollbar-track: #EDE7DF;
+  --scrollbar-thumb: #CFC7BB;
+}
+
+:root {
+  --graphite: #181B1F;
+  --red: #E5322D;
+  --warm: #F6F0EA;
+  --ash: #8A8E94;
+  --white: #FFFFFF;
+  --radius: 15px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Onest', sans-serif;
+  background-color: rgb(var(--page));
+  background-image: 
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(229, 50, 45, 0.16) 0%, rgba(229, 50, 45, 0.04) 50%, transparent 75%),
+    radial-gradient(circle at 85% 25%, rgba(229, 50, 45, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 10% 75%, rgba(229, 50, 45, 0.04) 0%, transparent 40%),
+    linear-gradient(180deg, #14171D 0%, #0F1115 350px, #0B0D10 100%);
+  background-attachment: fixed;
+  color: rgb(var(--ink));
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  min-height: 100vh;
+}
+
+/* Светлая тема: тёплая бумага (#F6F0EA) с едва заметным красным светом сверху, как от лампы REC */
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(ellipse 90% 50% at 50% -12%, rgba(229, 50, 45, 0.07) 0%, rgba(229, 50, 45, 0.015) 55%, transparent 75%),
+    linear-gradient(180deg, #F6F1EB 0%, #F2EDE6 320px, #EFE9E1 100%);
+}
+
+/* Затемнение под окнами в светлой теме — графитовое и мягче, чтобы окно не тонуло в чёрном */
+html[data-theme="light"] .fixed.inset-0.bg-black\/50,
+html[data-theme="light"] .fixed.inset-0.bg-black\/60,
+html[data-theme="light"] .fixed.inset-0.bg-black\/70,
+html[data-theme="light"] .fixed.inset-0.bg-black\/75,
+html[data-theme="light"] .absolute.inset-0.bg-black\/60 { background-color: rgb(24 27 31 / 0.42); }
+
+/* Логотип: тёмный и светлый вариант лежат рядом, видим нужный */
+html[data-theme="light"] .logo-on-dark { display: none !important; }
+html:not([data-theme="light"]) .logo-on-light { display: none !important; }
+
+::selection {
+  background: #E5322D;
+  color: #FFFFFF;
+}
+
+/* Радиусы скругления 15px */
+.rounded-xl, .rounded-2xl {
+  border-radius: 15px !important;
+}
+
+/* Подписи обычными буквами, без агрессивного капса и разрядки */
+.uppercase { 
+  text-transform: none !important; 
+}
+.tracking-wider, .tracking-widest, .tracking-wide { 
+  letter-spacing: -0.01em !important; 
+}
+.font-black, .font-extrabold { 
+  font-weight: 700 !important; 
+}
+
+/* Нижняя граница минимального читаемого размера подписей */
+.text-\[9px\], .text-\[10px\] { font-size: 11.5px !important; }
+.text-\[11px\] { font-size: 12.5px !important; }
+
+/* Фирменный графитовый скроллбар с красным акцентом при наведении */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E5322D;
+}
+
+/* Видимый фокус с клавиатуры в акцентном цвете */
+:focus-visible {
+  outline: 2px solid #E5322D;
+  outline-offset: 2px;
+}
+
+/* Спокойные карточки без излишних тяжелых теней */
+.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-inner { 
+  box-shadow: none !important; 
+}
+.text-xs { 
+  font-size: 13px !important; 
+  line-height: 1.4 !important; 
+}
+.font-mono { 
+  font-family: inherit !important; 
+  font-variant-numeric: tabular-nums; 
+}
+.italic { 
+  font-style: normal !important; 
+}
+
+/* Заголовки: плотный Onest */
+h1, h2, h3, h4 { 
+  letter-spacing: -0.02em; 
+  font-family: 'Onest', sans-serif;
+}
+
+/* Кинематографичный REC пульс */
+@keyframes recPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.9); }
+}
+
+.rec-pulse {
+  animation: recPulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Мобильная адаптация: поля ≥16px (iOS не зумит), кнопки ≥44px */
+@media (max-width: 1023px) {
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+  button { min-height: 36px; }
+  .modal-btn, [role="dialog"] button, .fixed.inset-0 form button { min-height: 44px; }
+  html, body { overflow-x: hidden; }
+}
+
+/* Модальные окна на телефоне: нижний «лист» на всю ширину, поля в одну колонку */
+@media (max-width: 639px) {
+  div.fixed.inset-0.flex.items-center.justify-center {
+    padding: 0 !important;
+    align-items: flex-end !important;
+  }
+  div.fixed.inset-0.flex.items-center.justify-center:not(.z-\[100\]) > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 94dvh !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  div.fixed.inset-0.flex.items-center.justify-center .grid[class*="grid-cols-"]:not(.grid-cols-7) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  div.fixed.inset-0.flex.items-center.justify-center .grid:not(.grid-cols-7) > [class*="col-span-"] {
+    grid-column: auto !important;
+  }
+  div.fixed.inset-0.flex.items-center.justify-center button { min-height: 44px; }
+  div.fixed.inset-0.flex.items-center.justify-center button.w-8,
+  div.fixed.inset-0.flex.items-center.justify-center button.p-1 { min-width: 44px; }
+}
+
+/* Таблицы на телефоне: прокрутка внутри блока, а не всей страницы */
+@media (max-width: 1023px) {
+  .overflow-x-auto > table, .overflow-x-auto > div > table { min-width: 640px; }
+  .overflow-x-auto { -webkit-overflow-scrolling: touch; max-width: 100%; }
+}
