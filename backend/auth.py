@@ -75,6 +75,10 @@ def user_dict(u: User) -> dict:
 
 
 def user_from_request(request: Request, db: Session) -> Optional[User]:
+    # Режим демо без входа: только если задана CRM_NO_LOGIN=1 и запрос идёт с этого же компьютера.
+    # По умолчанию выключен. Не включайте на сервере, доступном из интернета.
+    if os.environ.get("CRM_NO_LOGIN") == "1" and request.client and request.client.host in ("127.0.0.1", "::1"):
+        return db.query(User).filter(User.is_active == True).order_by(User.id).first()  # noqa: E712
     token = request.cookies.get(COOKIE)
     if not token:
         return None
